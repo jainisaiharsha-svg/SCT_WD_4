@@ -1,0 +1,141 @@
+:root {
+    --bg-color: #12121a;
+    --surface-color: #1e1e28;
+    --primary-accent: #00e5ff;
+    --secondary-accent: #ff4d4d;
+    --text-color: #f0f0f0;
+    --text-muted-color: #a0a0b0;
+    --border-color: #333340;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-block-size: 100vh;
+    padding-block-start: 50px;
+}
+
+.app-container {
+    inline-size: 100%;
+    max-inline-size: 600px;
+    padding: 20px;
+}
+
+header h1 {
+    text-align: center;
+    margin-block-end: 20px;
+    color: var(--primary-accent);
+}
+
+#task-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block-end: 20px;
+}
+
+#task-form input {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+#task-form input[type="text"] {
+    min-inline-size: 200px;
+}
+
+#task-form input[type="datetime-local"] {
+    min-inline-size: 180px;
+}
+
+#task-form button {
+    padding: 12px 20px;
+    background-color: var(--primary-accent);
+    color: var(--bg-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+#task-form button:hover {
+    background-color: #00b8d4;
+}
+
+#task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: var(--surface-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-block-end: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.task-item.completed.task-text {
+    text-decoration: line-through;
+    color: var(--text-muted-color);
+}
+
+.task-item input[type="checkbox"] {
+    inline-size: 20px;
+    block-size: 20px;
+    cursor: pointer;
+}
+
+.task-details {
+    flex-grow: 1;
+}
+
+.task-text {
+    font-size: 1.1rem;
+}
+
+.task-due-date {
+    font-size: 0.8rem;
+    color: var(--text-muted-color);
+    margin-block-start: 4px;
+}
+
+.task-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    color: var(--text-muted-color);
+    transition: color 0.2s ease;
+}
+
+.task-actions.edit-btn:hover {
+    color: var(--primary-accent);
+}
+
+.task-actions.delete-btn:hover {
+    color: var(--secondary-accent);
+}
+
+.task-actions svg {
+    inline-size: 20px;
+    block-size: 20px;
+    pointer-events: none; /* Make sure clicks go to the button */
+}
